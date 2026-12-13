@@ -71,14 +71,17 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
 
+      # By IP: the ramiyer.tech names point at Cloudflare's proxy, which doesn't pass SSH.
       - name: Deploy on the server
         env:
           SHA: ${{ steps.pick.outputs.sha }}
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
         run: |
           ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
-            -o ServerAliveInterval=30 portfolio-deploy@jhola.ramiyer.tech "$SHA"
+            -o ServerAliveInterval=30 "portfolio-deploy@${DEPLOY_HOST:?set the DEPLOY_HOST variable}" "$SHA"
 
       - name: Check the public site
+        if: vars.CHECK_PUBLIC_SITE != 'false'
         run: |
           curl -fsS --retry 5 --retry-delay 3 --retry-all-errors -o /dev/null \
             -w "Public site: HTTP %{http_code} in %{time_total}s\n" https://ramiyer.tech/
