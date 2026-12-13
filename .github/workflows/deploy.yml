@@ -1,0 +1,84 @@
+# Checks the site, then deploys main to https://ramiyer.tech.
+#
+# The runner SSHes in as "portfolio-deploy", whose key can only run /usr/local/sbin/portfolio-deploy
+# with a commit SHA. The server fetches that commit from GitHub, checks it's on main, copies site/
+# into a new release folder and switches to it in one step. See deploy/README.md for the setup.
+#
+# To roll back: Actions → Deploy → Run workflow, and paste an older commit SHA from main.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: "Commit to deploy (full 40-character SHA from main). Empty = latest main."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check links and files
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every link and image answers
+        run: scripts/check-links.sh
+
+  deploy:
+    name: Deploy to ramiyer.tech
+    needs: check
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: https://ramiyer.tech
+    steps:
+      - name: Pick the commit
+        id: pick
+        env:
+          INPUT_SHA: ${{ inputs.sha }}
+          LATEST_SHA: ${{ github.sha }}
+        run: |
+          sha="${INPUT_SHA:-$LATEST_SHA}"
+          if [[ ! "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Not a full commit SHA: $sha"
+            exit 1
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Set up SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          if [[ -z "$DEPLOY_SSH_KEY" || -z "$DEPLOY_KNOWN_HOSTS" ]]; then
+            echo "The DEPLOY_SSH_KEY secret or DEPLOY_KNOWN_HOSTS variable is missing. See deploy/README.md."
+            exit 1
+          fi
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Deploy on the server
+        env:
+          SHA: ${{ steps.pick.outputs.sha }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o ServerAliveInterval=30 portfolio-deploy@jhola.ramiyer.tech "$SHA"
+
+      - name: Check the public site
+        run: |
+          curl -fsS --retry 5 --retry-delay 3 --retry-all-errors -o /dev/null \
+            -w "Public site: HTTP %{http_code} in %{time_total}s\n" https://ramiyer.tech/

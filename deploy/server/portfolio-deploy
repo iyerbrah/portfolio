@@ -1,0 +1,79 @@
+#!/bin/bash
+# Deploys one commit of the portfolio's main branch on this server.
+#
+# Installed (root-owned) at /usr/local/sbin/portfolio-deploy by setup-github-deploy.sh.
+# GitHub Actions runs it through the "portfolio-deploy" user's SSH key, which can run nothing else:
+#
+#   ssh portfolio-deploy@ramiyer.tech <40-character commit SHA>
+#
+# By hand on the server, e.g. to roll back:
+#
+#   sudo /usr/local/sbin/portfolio-deploy <commit SHA>
+#
+# Each commit is copied into its own folder under releases/, then the "current" symlink that nginx
+# serves is switched to it in one rename, so a visitor never sees a half-copied site. The last 5
+# releases are kept, so a rollback to one of them is instant.
+
+set -euo pipefail
+
+REPO_URL=https://github.com/iyerbrah/portfolio.git
+STATE=/var/lib/portfolio-deploy
+SRC=$STATE/src
+WEB=/var/www/ramiyer.tech
+SHA=${1:-}
+
+if [[ ! $SHA =~ ^[0-9a-f]{40}$ ]]; then
+  echo "Usage: portfolio-deploy <full 40-character commit SHA from main>" >&2
+  exit 2
+fi
+
+exec 9>/run/lock/portfolio-deploy.lock
+if ! flock -n 9; then
+  echo "Another deploy is already running." >&2
+  exit 1
+fi
+
+echo "→ Fetching $SHA from GitHub"
+mkdir -p "$STATE"
+if [[ ! -d $SRC/.git ]]; then
+  git clone --quiet "$REPO_URL" "$SRC"
+fi
+git -C "$SRC" fetch --quiet --prune origin main
+if ! git -C "$SRC" cat-file -e "$SHA^{commit}" 2>/dev/null; then
+  echo "Commit $SHA isn't on GitHub." >&2
+  exit 1
+fi
+if ! git -C "$SRC" merge-base --is-ancestor "$SHA" origin/main; then
+  echo "Commit $SHA isn't on main, so it can't be deployed." >&2
+  exit 1
+fi
+git -C "$SRC" checkout --quiet --force --detach "$SHA"
+git -C "$SRC" clean --quiet -ffdx
+
+REL=$WEB/releases/$SHA
+echo "→ Copying site/ into $REL"
+install -d -m 755 "$WEB/releases"
+rsync -a --delete --chmod=D755,F644 "$SRC/site/" "$REL/"
+chown -R root:root "$REL"
+if [[ ! -f $REL/index.html ]]; then
+  echo "No index.html in that commit's site/ folder; not switching." >&2
+  exit 1
+fi
+
+echo "→ Switching current → $SHA"
+ln -sfn "$REL" "$WEB/current.new"
+mv -T "$WEB/current.new" "$WEB/current"
+
+if ! curl -fsS -o /dev/null -H "Host: ramiyer.tech" http://127.0.0.1/ ; then
+  # Before certbot runs, port 80 serves the page; after, it redirects, which curl -f still accepts.
+  echo "nginx didn't answer for ramiyer.tech on this server; check: sudo nginx -t" >&2
+fi
+
+echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) $SHA" >> "$STATE/history"
+echo "$SHA" > "$STATE/current"
+
+# Keep the 5 newest releases (and always the live one).
+ls -1dt "$WEB"/releases/*/ | tail -n +6 | while read -r old; do
+  [[ $(readlink -f "$WEB/current") == "${old%/}" ]] || rm -rf "$old"
+done
+echo "✓ Deployed $SHA"

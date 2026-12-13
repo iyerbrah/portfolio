@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ram Iyer · AI engineer who ships agents with evals</title>
+<meta name="description" content="Ram Iyer builds LLM agents that do real work and proves they work with evals, guardrails and real usage. Three live agents, three tools in production. Available full-time, January to June 2027.">
+<link rel="canonical" href="https://ramiyer.tech/">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://ramiyer.tech/">
+<meta property="og:title" content="Ram Iyer · AI engineer who ships agents with evals">
+<meta property="og:description" content="Three live AI agents with public evals, three tools in production. Available full-time, Jan–Jun 2027.">
+<meta property="og:image" content="https://ramiyer.tech/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ram Iyer: I build AI agents that do real work, and prove they do.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ram Iyer · AI engineer who ships agents with evals">
+<meta name="twitter:description" content="Three live AI agents with public evals, three tools in production. Available full-time, Jan–Jun 2027.">
+<meta name="twitter:image" content="https://ramiyer.tech/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ram Iyer",
+  "url": "https://ramiyer.tech/",
+  "jobTitle": "AI Engineer",
+  "email": "mailto:f20221800@hyderabad.bits-pilani.ac.in",
+  "worksFor": {"@type": "Organization", "name": "Anibrain Digital Technologies"},
+  "alumniOf": {"@type": "CollegeOrUniversity", "name": "BITS Pilani, Hyderabad Campus"},
+  "sameAs": ["https://github.com/iyerbrah", "https://www.linkedin.com/in/iyer-ram"]
+}
+</script>
+
+<style>
+:root {
+  --paper: #f4f1ea;
+  --paper-2: #ebe7dd;
+  --card: #fbfaf6;
+  --ink: #16150f;
+  --ink-2: #3b3932;
+  --muted: #6a665c;
+  --line: #ddd8cc;
+  --accent: #0f6b4f;
+  --live: #19a463;
+  --focus: #2f5bea;
+  --jhola: #11532e;
+  --jhola-hi: #f6b80c;
+  --qr: #123d38;
+  --qr-hi: #e7c142;
+  --ps: #2b1c52;
+  --ps-hi: #d9ec5c;
+  --sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --wrap: 1120px;
+  --r: 14px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12110e;
+    --paper-2: #1a1915;
+    --card: #1c1b17;
+    --ink: #f1eee6;
+    --ink-2: #d3cfc4;
+    --muted: #a09b8f;
+    --line: #2e2c26;
+    --accent: #5fd3a5;
+    --live: #3ddc8a;
+    --focus: #8aa6ff;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: -0.025em; font-weight: 600; }
+p { margin: 0; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+.mono { font-family: var(--mono); font-feature-settings: "zero" 0; }
+.eyebrow { font: 500 12.5px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 8px; z-index: 50; }
+.skip:focus { left: 8px; }
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; }
+.top.scrolled { border-bottom-color: var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 20px; }
+.brand { font-weight: 600; letter-spacing: -0.01em; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+.brand-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: var(--paper); display: grid; place-items: center; font: 600 13px/1 var(--mono); letter-spacing: -0.04em; }
+.nav { display: flex; align-items: center; gap: 26px; font-size: 15px; }
+.nav a { text-decoration: none; color: var(--ink-2); }
+.nav a:hover { color: var(--ink); }
+.nav .btn { color: var(--paper); }
+@media (max-width: 760px) { .nav a:not(.btn) { display: none; } }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; font: 500 15px/1 var(--sans); text-decoration: none; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); transition: transform .15s ease, background .15s ease; white-space: nowrap; }
+.btn:hover { transform: translateY(-1px); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--ink); }
+.btn.sm { height: 38px; padding: 0 15px; font-size: 14px; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+
+/* Hero */
+.hero { padding: 76px 0 40px; }
+.status { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 14px; color: var(--ink-2); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 60%, transparent); animation: pulse 2.4s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 55%, transparent); } 70% { box-shadow: 0 0 0 9px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.hero h1 { margin-top: 28px; font-size: clamp(42px, 7.2vw, 84px); max-width: 15ch; letter-spacing: -0.035em; line-height: 1.0; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.lede { margin-top: 26px; font-size: clamp(18px, 2vw, 21px); line-height: 1.55; color: var(--ink-2); max-width: 60ch; }
+.cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+.rule { margin-top: 40px; display: inline-flex; gap: 12px; align-items: baseline; flex-wrap: wrap; font: 400 14.5px/1.5 var(--mono); color: var(--muted); }
+.rule b { color: var(--ink); font-weight: 500; }
+
+/* Proof strip */
+.proof { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.proof a { display: block; padding: 26px 24px 24px; text-decoration: none; border-left: 1px solid var(--line); transition: background .15s ease; }
+.proof a:first-child { border-left: 0; padding-left: 0; }
+.proof a:hover { background: var(--paper-2); }
+.proof .n { font: 500 clamp(28px, 3.4vw, 40px)/1 var(--mono); letter-spacing: -0.04em; }
+.proof .d { margin-top: 12px; font-size: 15px; color: var(--ink-2); line-height: 1.45; }
+.proof .s { margin-top: 12px; font: 400 12.5px/1 var(--mono); color: var(--muted); }
+.proof .s span { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 820px) { .proof { grid-template-columns: 1fr; } .proof a { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; } .proof a:first-child { border-top: 0; } }
+
+/* Sections */
+section { padding: 88px 0 0; }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+.sec-head h2 { font-size: clamp(30px, 4vw, 44px); margin-top: 14px; max-width: 20ch; }
+.sec-head p { color: var(--muted); max-width: 44ch; font-size: 16px; }
+
+/* Project cards */
+.project { --c: var(--ink); --hi: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 1.02fr 1fr; margin-bottom: 28px; }
+.project.jhola { --c: var(--jhola); --hi: var(--jhola-hi); }
+.project.qr { --c: var(--qr); --hi: var(--qr-hi); }
+.project.ps { --c: var(--ps); --hi: var(--ps-hi); }
+.shot { background: var(--c); padding: 44px 40px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+.shot::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 0% 0%, rgba(255,255,255,.10), transparent 60%); pointer-events: none; }
+.project.flip .shot { order: 2; }
+.frame { position: relative; z-index: 1; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 70px -24px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); background: #fff; transform: rotate(-0.6deg); transition: transform .3s ease; }
+.project.flip .frame { transform: rotate(0.6deg); }
+.project:hover .frame { transform: rotate(0deg) translateY(-3px); }
+.chrome { height: 30px; background: #f1f0ec; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid #e2e0da; }
+.chrome i { width: 9px; height: 9px; border-radius: 50%; background: #d6d3cb; display: block; }
+.chrome span { margin-left: 10px; font: 400 11.5px/1 var(--mono); color: #77746b; }
+.body { padding: 40px 44px 40px; display: flex; flex-direction: column; }
+.body .tag { display: flex; gap: 10px; align-items: center; }
+.body .tag .sw { width: 10px; height: 10px; border-radius: 3px; background: var(--hi); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.body h3 { font-size: 34px; margin-top: 14px; }
+.body .one { margin-top: 12px; font-size: 18.5px; line-height: 1.5; color: var(--ink-2); }
+.body dl { margin: 22px 0 0; display: grid; gap: 14px; }
+.body dt { font: 500 12px/1 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.body dd { margin: 6px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+.metrics { list-style: none; margin: 24px 0 0; padding: 18px 0 0; border-top: 1px dashed var(--line); display: grid; gap: 12px; }
+.metrics li { display: grid; grid-template-columns: 124px 1fr; gap: 16px; align-items: baseline; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.metrics b { font: 500 18px/1.1 var(--mono); color: var(--ink); letter-spacing: -0.03em; white-space: nowrap; }
+@media (max-width: 520px) { .metrics li { grid-template-columns: 1fr; gap: 4px; } }
+.src { margin-top: 14px; font: 400 12.5px/1.5 var(--mono); color: var(--muted); }
+.stack { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px; }
+.stack span { font: 400 12.5px/1 var(--mono); padding: 6px 9px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink-2); }
+.links { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 940px) {
+  .project, .project.flip { grid-template-columns: 1fr; }
+  .project.flip .shot { order: 0; }
+  .shot { padding: 28px 24px; }
+  .body { padding: 30px 26px 32px; }
+}
+
+/* Production */
+.prod { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px 24px; }
+.tile h3 { font-size: 21px; letter-spacing: -0.015em; }
+.tile .k { margin-top: 6px; font: 400 12.5px/1.4 var(--mono); color: var(--muted); }
+.tile p { margin-top: 14px; font-size: 15.5px; color: var(--ink-2); line-height: 1.55; }
+.role { margin-bottom: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--r); background: var(--paper-2); }
+.role strong { font-weight: 600; font-size: 18px; }
+.role span { color: var(--muted); font-size: 15px; }
+.earlier { margin-top: 18px; color: var(--muted); font-size: 15.5px; }
+@media (max-width: 880px) { .prod { grid-template-columns: 1fr; } }
+
+/* How I work */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--ink); }
+.step { padding: 26px 28px 8px 0; }
+.step + .step { padding-left: 28px; border-left: 1px solid var(--line); }
+.step .when { font: 500 13px/1 var(--mono); color: var(--accent); }
+.step h3 { margin-top: 14px; font-size: 22px; letter-spacing: -0.015em; }
+.step p { margin-top: 12px; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; }
+@media (max-width: 880px) { .steps { grid-template-columns: 1fr; } .step, .step + .step { padding: 24px 0 12px; border-left: 0; border-top: 1px solid var(--line); } .step:first-child { border-top: 0; } }
+
+.honest { margin-top: 48px; display: grid; grid-template-columns: 220px 1fr; gap: 28px; padding: 28px; border-radius: var(--r); background: var(--paper-2); border: 1px solid var(--line); }
+.honest p { color: var(--ink-2); font-size: 16px; line-height: 1.65; max-width: 70ch; }
+@media (max-width: 760px) { .honest { grid-template-columns: 1fr; gap: 12px; } }
+
+/* Toolkit + education */
+.two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+.kit { list-style: none; margin: 0; padding: 0; }
+.kit li { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15.5px; color: var(--ink-2); }
+.kit li:first-child { border-top: 0; padding-top: 0; }
+.kit li b { font-weight: 600; color: var(--ink); }
+@media (max-width: 880px) { .two { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .kit li { grid-template-columns: 1fr; gap: 4px; } }
+
+/* Contact */
+.contact { margin-top: 104px; background: var(--ink); color: var(--paper); border-radius: 24px; padding: 64px 56px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; }
+.contact h2 { font-size: clamp(36px, 5vw, 60px); letter-spacing: -0.035em; }
+.contact p { margin-top: 18px; font-size: 18px; color: color-mix(in srgb, var(--paper) 78%, transparent); max-width: 46ch; }
+.contact .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.contact .btn.ghost { background: transparent; color: var(--paper); border-color: color-mix(in srgb, var(--paper) 30%, transparent); }
+.contact .btn.ghost:hover { border-color: var(--paper); }
+.contact .mail { margin-top: 18px; font: 400 14px/1.4 var(--mono); color: color-mix(in srgb, var(--paper) 70%, transparent); word-break: break-all; }
+.contact-actions { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.contact-actions .row { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 860px) { .contact { grid-template-columns: 1fr; padding: 44px 28px; } }
+
+footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+/* Print: a clean one-pager with the links spelled out */
+@media print {
+  :root { --paper: #fff; --card: #fff; --paper-2: #fff; }
+  body { font-size: 11pt; }
+  .top, .cta, .links, .shot, .dot, .contact-actions, .skip { display: none !important; }
+  .project, .project.flip { grid-template-columns: 1fr; break-inside: avoid; border: 1px solid #ccc; }
+  .contact { background: #fff; color: #000; border: 1px solid #ccc; padding: 20px; }
+  .contact p, .contact .mail { color: #000; }
+  section { padding-top: 28px; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #555; }
+  .proof a::after, .nav a::after { content: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Ram Iyer, home"><span class="brand-mark" aria-hidden="true">RI</span>Ram Iyer</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#production">In production</a>
+      <a href="#how">How I work</a>
+      <a href="/resume.pdf">Resume</a>
+      <a class="btn sm" href="mailto:f20221800@hyderabad.bits-pilani.ac.in?subject=Internship%20(Jan%E2%80%93Jun%202027)">Email me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <!-- Hero -->
+    <div class="hero">
+      <p class="status"><span class="dot" aria-hidden="true"></span>Available full-time, Jan–Jun 2027 · India or remote</p>
+      <h1>I build AI agents that do real work, <em>and prove they do.</em></h1>
+      <p class="lede">I'm Ram, an AI engineer who works like a forward-deployed one. I sit with the people who have the problem, ship the agent that solves it, and measure it with evals, guardrails and real usage. Three agents are live on the web with their evals in public; three tools I built are in production at Anibrain.</p>
+      <div class="cta">
+        <a class="btn" href="mailto:f20221800@hyderabad.bits-pilani.ac.in?subject=Internship%20(Jan%E2%80%93Jun%202027)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+        <a class="btn ghost" href="/resume.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Resume (PDF)</a>
+        <a class="btn ghost" href="https://github.com/iyerbrah" rel="me">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2"/></svg>GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/iyer-ram" rel="me">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12M7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0"/></svg>LinkedIn</a>
+      </div>
+      <p class="rule"><b>The rule behind all of it:</b> the model reads and chooses; code decides what's true.</p>
+
+      <div class="proof" aria-label="Headline results">
+        <a href="https://quoterunner.ramiyer.tech/evals">
+          <div class="n">1,285 / 1,285</div>
+          <p class="d">values sent to insurance-carrier portals were correct, with none invented.</p>
+          <p class="s">QuoteRunner · <span>see the evals</span> ↗</p>
+        </a>
+        <a href="https://jhola.ramiyer.tech/results">
+          <div class="n">0</div>
+          <p class="d">carts that broke a shopper's diet, allergy or rules, across 105 scripted chats on the real model.</p>
+          <p class="s">Jhola · <span>see the results</span> ↗</p>
+        </a>
+        <a href="https://plainsight.ramiyer.tech/scorecard">
+          <div class="n">85% → 100%</div>
+          <p class="d">text-to-SQL accuracy after one page of written notes about the data.</p>
+          <p class="s">Plainsight · <span>see the scorecard</span> ↗</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Work -->
+    <section id="work" aria-labelledby="work-h">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Selected work · all live</p>
+          <h2 id="work-h">Three agents you can use right now.</h2>
+        </div>
+        <p>Each one has a public page of eval results, failures included, so you can check every number below.</p>
+      </div>
+
+      <article class="project qr" aria-labelledby="qr-h">
+        <div class="shot">
+          <div class="frame">
+            <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>quoterunner.ramiyer.tech</span></div>
+            <img src="/img/quoterunner.jpg" width="1200" height="750" alt="QuoteRunner home page: 'What does your business do?' with a sample commercial insurance application filled in and stamped 'checked by code'" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="body">
+          <p class="tag"><span class="sw" aria-hidden="true"></span><span class="eyebrow">Insurance · BFSI operations</span></p>
+          <h3 id="qr-h">QuoteRunner</h3>
+          <p class="one">An insurance-broker agent: one chat in, a checked commercial application out, sent to three carrier portals at once.</p>
+          <dl>
+            <div><dt>The problem</dt><dd>Small-business insurance starts with long forms and back-and-forth. In a regulated flow, a single made-up answer can void a policy.</dd></div>
+            <div><dt>What I built</dt><dd>The agent asks only for what's missing, about 7 questions. Code decides every value: forced tool calls, Pydantic and explicit no-guess rules. A second agent reads each carrier's form and maps its fields, keeping a mapping only when 2 of 3 independent samples agree.</dd></div>
+          </dl>
+          <ul class="metrics">
+            <li><b>1,285/1,285</b><span>values received by carriers were right; 0 invented, across 45 businesses</span></li>
+            <li><b>99.3%</b><span>field accuracy over 50 simulated customers, with 0 invented values</span></li>
+            <li><b>$0.0029</b><span>agent cost per conversation</span></li>
+          </ul>
+          <p class="src">Intake run 4 (8 Nov 2026) and quotes run 3 (9 Nov 2026), gpt-5-nano</p>
+          <div class="stack" aria-label="Built with"><span>Python</span><span>FastAPI</span><span>Pydantic</span><span>OpenAI API</span><span>SQLite</span><span>nginx</span></div>
+          <div class="links">
+            <a class="btn sm" href="https://quoterunner.ramiyer.tech">Try it ↗</a>
+            <a class="btn sm ghost" href="https://quoterunner.ramiyer.tech/evals">Eval results ↗</a>
+            <a class="btn sm ghost" href="https://github.com/iyerbrah/QuoteRunner">Code ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project jhola flip" aria-labelledby="jh-h">
+        <div class="shot">
+          <div class="frame">
+            <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>jhola.ramiyer.tech</span></div>
+            <img src="/img/jhola.jpg" width="1200" height="750" alt="Jhola home page: 'Say what you need. Jhola fills the cart.' with a sample cart for a vegetarian pasta night under ₹600" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="body">
+          <p class="tag"><span class="sw" aria-hidden="true"></span><span class="eyebrow">Quick commerce · English &amp; Hinglish</span></p>
+          <h3 id="jh-h">Jhola</h3>
+          <p class="one">A grocery shopping agent: say what you need the way you'd tell your shopkeeper, get a cart you could order as it is.</p>
+          <dl>
+            <div><dt>The problem</dt><dd>Shopping apps make you hunt item by item. "Pasta night for 4, vegetarian, around ₹600" or "doodh, dahi aur ande chahiye" should be enough.</dd></div>
+            <div><dt>What I built</dt><dd>A streaming tool-calling loop with 9 strict-schema tools and no framework. The model states intent; an exact knapsack solver builds the cart from 3,309 products: in stock, within budget, with diets and allergies as hard filters. Every line says why it's there, and every real run is traced in public.</dd></div>
+          </dl>
+          <ul class="metrics">
+            <li><b>91/105</b><span>scripted chats pass on the real model, scored in code with no AI judge</span></li>
+            <li><b>0 · 0</b><span>rule breaks · prompt injections obeyed</span></li>
+            <li><b>100%</b><span>valid carts over 3,000 random solver sessions</span></li>
+          </ul>
+          <p class="src">Eval run 14 Nov 2026, gpt-5.4-mini, $0.009 a turn</p>
+          <div class="stack" aria-label="Built with"><span>TypeScript</span><span>Next.js</span><span>PostgreSQL</span><span>Redis</span><span>OpenRouter</span><span>GitHub Actions</span></div>
+          <div class="links">
+            <a class="btn sm" href="https://jhola.ramiyer.tech">Try it ↗</a>
+            <a class="btn sm ghost" href="https://jhola.ramiyer.tech/results">Results ↗</a>
+            <a class="btn sm ghost" href="https://jhola.ramiyer.tech/history">Every run ↗</a>
+            <a class="btn sm ghost" href="https://github.com/iyerbrah/Jhola">Code ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project ps" aria-labelledby="ps-h">
+        <div class="shot">
+          <div class="frame">
+            <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>plainsight.ramiyer.tech</span></div>
+            <img src="/img/plainsight.jpg" width="1200" height="750" alt="Plainsight home page: 'What do you want to know?' with a sample question, the SQL written for it and the answer, 8.1% of delivered orders were late" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="body">
+          <p class="tag"><span class="sw" aria-hidden="true"></span><span class="eyebrow">Analytics · Text-to-SQL</span></p>
+          <h3 id="ps-h">Plainsight</h3>
+          <p class="one">Ask a business question about 100,000 real e-commerce orders; get the answer with the SQL behind it.</p>
+          <dl>
+            <div><dt>The problem</dt><dd>Business users wait on analysts for simple numbers, and text-to-SQL that is quietly wrong is worse than none.</dd></div>
+            <div><dt>What I built</dt><dd>The model writes SQL from a one-page semantic layer; code treats it as untrusted: a single SELECT only, a read-only database, a timeout and a row cap. It refuses questions the data can't answer instead of guessing. An ablation shows which part of the context does the work.</dd></div>
+          </dl>
+          <ul class="metrics">
+            <li><b>85%→100%</b><span>accuracy on 60 hand-checked questions once the notes are added</span></li>
+            <li><b>83%→98%</b><span>the same gain on a second model family (DeepSeek V4 Pro)</span></li>
+            <li><b>10/10</b><span>unanswerable questions refused</span></li>
+          </ul>
+          <p class="src">Benchmark ladder on gpt-5.4-mini and deepseek-v4-pro, one run per step</p>
+          <div class="stack" aria-label="Built with"><span>Python</span><span>FastAPI</span><span>DuckDB</span><span>sqlglot</span><span>OpenAI API</span></div>
+          <div class="links">
+            <a class="btn sm" href="https://plainsight.ramiyer.tech">Try it ↗</a>
+            <a class="btn sm ghost" href="https://plainsight.ramiyer.tech/scorecard">Scorecard ↗</a>
+            <a class="btn sm ghost" href="https://github.com/iyerbrah/Plainsight">Code ↗</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Production -->
+    <section id="production" aria-labelledby="prod-h">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">In production</p>
+          <h2 id="prod-h">Tools a real team relies on.</h2>
+        </div>
+        <p>Built inside a company, with the people who use them, from requirements and demos to launch and the fixes after.</p>
+      </div>
+      <div class="role">
+        <div><strong>AI Engineer Intern</strong> · Anibrain Digital Technologies, Pune</div>
+        <span>Jul 2026 → now · embedded with design, marketing and sales; reporting to the founder/CEO</span>
+      </div>
+      <div class="prod">
+        <div class="tile">
+          <h3>SocialSync</h3>
+          <p class="k">used daily by the marketing team</p>
+          <p>Writes AI captions to brand guidelines and publishes to 5 social platforms through their OAuth APIs, with scheduling, validation and retries.</p>
+        </div>
+        <div class="tile">
+          <h3>Image Studio</h3>
+          <p class="k">hundreds of images posted</p>
+          <p>A generative-AI pipeline, with a Canva integration, that turns raw product photos into publish-ready shots, posts and carousels. Per-image cost and latency are tracked.</p>
+        </div>
+        <div class="tile">
+          <h3>Sales CRM</h3>
+          <p class="k">541 opportunities migrated</p>
+          <p>Rolled out to the sales team on PostgreSQL and Docker, with audited imports and role-based access, so every lead has an owner and a next step.</p>
+        </div>
+      </div>
+      <p class="earlier">Earlier: Product Development Intern at My Learning Plus (2024). Funnel analysis, A/B tests and 15+ customer interviews drove an onboarding redesign that cut drop-offs by 28%.</p>
+    </section>
+
+    <!-- How I work -->
+    <section id="how" aria-labelledby="how-h">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">How I'd work on your team</p>
+          <h2 id="how-h">From the first conversation to something you can measure.</h2>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <p class="when">Weeks 1–2</p>
+          <h3>Learn the work</h3>
+          <p>Sit with the users or customers of one workflow, write down what "working" means as a test set, and ship a first fix you can measure.</p>
+        </div>
+        <div class="step">
+          <p class="when">By week 6</p>
+          <h3>Ship it to real users</h3>
+          <p>An agent or AI feature live with real users, with an eval suite, traces, and a cost and latency budget the whole team can see.</p>
+        </div>
+        <div class="step">
+          <p class="when">Months 4–6</p>
+          <h3>Own it</h3>
+          <p>Regressions caught in CI, failures triaged from transcripts, and a written playbook so the next deployment goes faster.</p>
+        </div>
+      </div>
+      <div class="honest">
+        <p class="eyebrow">How I build</p>
+        <p>I build with AI-assisted development (Claude Code), and I'm strongest at scoping with users, shipping, evals and debugging, not competitive programming. My projects publish their failures next to their wins, and every number on this page links to a page or a file you can check.</p>
+      </div>
+    </section>
+
+    <!-- Toolkit + education -->
+    <section aria-labelledby="kit-h">
+      <div class="two">
+        <div class="tile">
+          <p class="eyebrow" id="kit-h">Toolkit</p>
+          <ul class="kit" style="margin-top:18px">
+            <li><b>Forward-deployed</b><span>Requirements gathering, live demos, API and OAuth integrations, success metrics, launch support</span></li>
+            <li><b>AI engineering</b><span>OpenAI, Anthropic and Gemini APIs, tool calling, structured outputs, agent loops, RAG</span></li>
+            <li><b>Evals &amp; safety</b><span>Simulated-user evals, ablations, CI eval gates, guardrails, prompt-injection defence</span></li>
+            <li><b>Production</b><span>FastAPI, Next.js, PostgreSQL, Redis, Docker, Linux, nginx, GitHub Actions, LLM tracing</span></li>
+            <li><b>Languages</b><span>Python, TypeScript, SQL</span></li>
+          </ul>
+        </div>
+        <div class="tile">
+          <p class="eyebrow">Education</p>
+          <h3 style="margin-top:18px">BITS Pilani, Hyderabad Campus</h3>
+          <p>Dual degree: M.Sc. Physics and B.E. Mechanical Engineering, with a minor in Finance. Graduating May 2027.</p>
+          <p class="eyebrow" style="margin-top:28px">Looking for</p>
+          <p>A full-time, paid AI engineer, AI builder or forward-deployed engineer internship from January to June 2027, at a startup or an AI-forward company, in India or remote.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <div class="contact" id="contact">
+      <div>
+        <h2>Have a workflow that needs an agent?</h2>
+        <p>I'd like to work on it. Email is the fastest way to reach me.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn" href="mailto:f20221800@hyderabad.bits-pilani.ac.in?subject=Internship%20(Jan%E2%80%93Jun%202027)">Email me</a>
+        <div class="row">
+          <a class="btn sm ghost" href="/resume.pdf">Resume</a>
+          <a class="btn sm ghost" href="https://github.com/iyerbrah">GitHub</a>
+          <a class="btn sm ghost" href="https://www.linkedin.com/in/iyer-ram">LinkedIn</a>
+        </div>
+        <p class="mail">f20221800@hyderabad.bits-pilani.ac.in</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ram Iyer</span>
+    <span>Hand-written HTML on my own server. No analytics, no cookies.</span>
+  </div>
+</footer>
+
+<script>
+  // Hairline under the header once the page scrolls.
+  (function () {
+    var top = document.getElementById("top");
+    var on = function () { top.classList.toggle("scrolled", window.scrollY > 8); };
+    on(); window.addEventListener("scroll", on, { passive: true });
+  })();
+</script>
+</body>
+</html>
