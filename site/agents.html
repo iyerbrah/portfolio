@@ -48,6 +48,8 @@ p { margin: 0; }
 .lede { margin-top: 22px; font-size: clamp(18px, 2vw, 20px); color: var(--ink-2); max-width: 62ch; }
 .pattern { margin: 44px 0 8px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; overflow-x: auto; }
 .pattern svg { display: block; min-width: 760px; width: 100%; height: auto; }
+.pattern svg.tall { display: none; min-width: 0; max-width: 340px; margin: 0 auto; }
+@media (max-width: 640px) { .pattern { overflow: visible; } .pattern svg.wide { display: none; } .pattern svg.tall { display: block; } }
 .pattern .cap { margin-top: 14px; font-size: 15px; color: var(--muted); }
 .rule { padding: 56px 0 8px; border-top: 1px solid var(--line); margin-top: 56px; }
 .rule-head { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: start; }
@@ -84,7 +86,7 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
   </div>
 
   <figure class="pattern" aria-labelledby="pat-cap">
-    <svg viewBox="0 0 1000 200" role="img" aria-label="The shared pattern: the user's request goes to the model, which plans and calls tools; code checks every result and guarantees the rules; a person approves anything irreversible; every step is traced and scored by evals.">
+    <svg class="wide" viewBox="0 0 1000 200" role="img" aria-label="The shared pattern: the user's request goes to the model, which plans and calls tools; code checks every result and guarantees the rules; a person approves anything irreversible; every step is traced and scored by evals.">
       <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker></defs>
       <g font-family="Inter Tight, system-ui, sans-serif" fill="none" stroke="currentColor" style="color: var(--ink)">
         <rect x="10" y="50" width="160" height="76" rx="12" stroke-width="1.5"/>
@@ -102,6 +104,18 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
         <text x="880" y="84" font-size="17" font-weight="600">Human approves</text><text x="880" y="106" font-size="13" fill-opacity=".65">anything irreversible</text>
         <text x="465" y="153" font-size="12.5" fill-opacity=".65">results and errors go back to the model</text>
         <text x="610" y="186" font-size="12.5" fill-opacity=".7">every step traced · every change scored by evals in CI</text>
+      </g>
+    </svg>
+    <svg class="tall" viewBox="0 0 330 424" aria-hidden="true">
+      <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker></defs>
+      <g font-family="Inter Tight, system-ui, sans-serif" fill="none" stroke="currentColor" style="color: var(--ink)">
+        <rect x="20" y="8" width="280" height="64" rx="12" stroke-width="1.5"/><rect x="20" y="106" width="280" height="64" rx="12" stroke-width="1.5"/><rect x="20" y="204" width="280" height="64" rx="12" stroke-width="2.5" style="color: var(--accent)"/><rect x="20" y="302" width="280" height="64" rx="12" stroke-width="1.5"/>
+        <path d="M160 72v30" stroke-width="1.5" marker-end="url(#a2)"/><path d="M160 170v30" stroke-width="1.5" marker-end="url(#a2)"/><path d="M160 268v30" stroke-width="1.5" marker-end="url(#a2)"/><path d="M300 236h14v-98h-10" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#a2)"/>
+        <rect x="20" y="384" width="280" height="34" rx="8" stroke-width="1" stroke-dasharray="3 4"/>
+      </g>
+      <g font-family="Inter Tight, system-ui, sans-serif" fill="currentColor" style="color: var(--ink)" text-anchor="middle">
+        <text x="160" y="37" font-size="17" font-weight="600">Request</text><text x="160" y="58" font-size="13" fill-opacity=".65">text, voice, files</text><text x="160" y="135" font-size="17" font-weight="600">Model plans</text><text x="160" y="156" font-size="13" fill-opacity=".65">calls typed tools</text><text x="160" y="233" font-size="17" font-weight="600">Code guarantees</text><text x="160" y="254" font-size="13" fill-opacity=".65">checks, solves, cites</text><text x="160" y="331" font-size="17" font-weight="600">Human approves</text><text x="160" y="352" font-size="13" fill-opacity=".65">anything irreversible</text>
+        <text x="160" y="406" font-size="12" fill-opacity=".7">every step traced · scored by evals in CI</text>
       </g>
     </svg>
     <figcaption class="cap" id="pat-cap">The shape all three share. The model decides what to do; code decides what's true.</figcaption>
