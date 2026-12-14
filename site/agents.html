@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I build agents · Ram Iyer</title>
+<meta name="description" content="Six rules behind Jhola, Plainsight and QuoteRunner: the model plans and code guarantees, every claim cites its source, evals run in CI with misses published, every run is traced, nothing irreversible happens without a human, and the cheapest model that clears the bar wins.">
+<link rel="canonical" href="https://ramiyer.tech/agents.html">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ramiyer.tech/agents.html">
+<meta property="og:title" content="How I build agents · Ram Iyer">
+<meta property="og:description" content="Six rules behind three live AI agents, with an example of each rule from each agent.">
+<meta property="og:image" content="https://ramiyer.tech/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --paper: #f4f1ea; --paper-2: #ebe7dd; --card: #fbfaf6; --ink: #16150f; --ink-2: #3b3932; --muted: #6a665c; --line: #ddd8cc;
+  --accent: #0f6b4f; --focus: #2f5bea;
+  --jhola: #0a5a32; --jhola-hi: #f5b81c; --ps: #1d2a4a; --ps-hi: #e4f36b; --qr: #123d38; --qr-hi: #e7c142;
+  --sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #12110e; --paper-2: #1a1915; --card: #1c1b17; --ink: #f1eee6; --ink-2: #d3cfc4; --muted: #a09b8f; --line: #2e2c26; --accent: #5fd3a5; --focus: #8aa6ff; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: -0.025em; font-weight: 600; }
+p { margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+.eyebrow { font: 500 12.5px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+.brand-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: var(--paper); display: grid; place-items: center; font: 600 13px/1 var(--mono); }
+.back { font-size: 15px; color: var(--ink-2); text-decoration: none; }
+.hero { padding: 64px 0 28px; }
+.hero h1 { margin-top: 18px; font-size: clamp(40px, 6.4vw, 72px); letter-spacing: -0.035em; max-width: 16ch; line-height: 1.02; }
+.lede { margin-top: 22px; font-size: clamp(18px, 2vw, 20px); color: var(--ink-2); max-width: 62ch; }
+.pattern { margin: 44px 0 8px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; overflow-x: auto; }
+.pattern svg { display: block; min-width: 760px; width: 100%; height: auto; }
+.pattern .cap { margin-top: 14px; font-size: 15px; color: var(--muted); }
+.rule { padding: 56px 0 8px; border-top: 1px solid var(--line); margin-top: 56px; }
+.rule-head { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: start; }
+.num { font: 500 40px/1 var(--mono); color: var(--accent); letter-spacing: -0.04em; }
+.rule h2 { font-size: clamp(26px, 3.4vw, 36px); max-width: 26ch; }
+.rule .why { margin-top: 12px; color: var(--ink-2); max-width: 64ch; }
+.cases { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.case { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 20px 22px; border-top: 4px solid var(--c); }
+.case.j { --c: var(--jhola); } .case.p { --c: var(--ps); } .case.q { --c: var(--qr); }
+@media (prefers-color-scheme: dark) { .case.j { --c: var(--jhola-hi); } .case.p { --c: var(--ps-hi); } .case.q { --c: var(--qr-hi); } }
+.case h3 { font: 600 13px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.case p { margin-top: 10px; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+.case a { font: 400 13px/1 var(--mono); color: var(--muted); display: inline-block; margin-top: 12px; }
+@media (max-width: 880px) { .cases { grid-template-columns: 1fr; } .rule-head { grid-template-columns: 1fr; gap: 8px; } }
+.end { margin: 88px 0 0; padding: 40px; border-radius: 22px; background: var(--ink); color: var(--paper); display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: center; }
+.end h2 { font-size: clamp(26px, 3.6vw, 38px); max-width: 22ch; }
+.btn { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px; font: 500 15px/1 var(--sans); text-decoration: none; background: var(--paper); color: var(--ink); }
+footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Ram Iyer, home"><span class="brand-mark" aria-hidden="true">RI</span>Ram Iyer</a>
+    <a class="back" href="/#work">← The three agents</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="eyebrow">How I build agents</p>
+    <h1>Six rules, three agents, no exceptions.</h1>
+    <p class="lede">Jhola shops, Plainsight analyses and QuoteRunner brokers. They share no code, but they're built the same way. Each rule below comes with the place you can see it working in each live agent.</p>
+  </div>
+
+  <figure class="pattern" aria-labelledby="pat-cap">
+    <svg viewBox="0 0 1000 200" role="img" aria-label="The shared pattern: the user's request goes to the model, which plans and calls tools; code checks every result and guarantees the rules; a person approves anything irreversible; every step is traced and scored by evals.">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker></defs>
+      <g font-family="Inter Tight, system-ui, sans-serif" fill="none" stroke="currentColor" style="color: var(--ink)">
+        <rect x="10" y="50" width="160" height="76" rx="12" stroke-width="1.5"/>
+        <rect x="230" y="50" width="200" height="76" rx="12" stroke-width="1.5"/>
+        <rect x="490" y="50" width="220" height="76" rx="12" stroke-width="2.5" style="color: var(--accent)"/>
+        <rect x="770" y="50" width="220" height="76" rx="12" stroke-width="1.5"/>
+        <path d="M170 88h56" stroke-width="1.5" marker-end="url(#a)"/><path d="M430 88h56" stroke-width="1.5" marker-end="url(#a)"/><path d="M710 88h56" stroke-width="1.5" marker-end="url(#a)"/>
+        <path d="M600 126v34H330v-30" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#a)"/>
+        <rect x="230" y="168" width="760" height="26" rx="8" stroke-width="1" stroke-dasharray="3 4"/>
+      </g>
+      <g font-family="Inter Tight, system-ui, sans-serif" fill="currentColor" style="color: var(--ink)" text-anchor="middle">
+        <text x="90" y="84" font-size="17" font-weight="600">Request</text><text x="90" y="106" font-size="13" fill-opacity=".65">text, voice, files</text>
+        <text x="330" y="84" font-size="17" font-weight="600">Model plans</text><text x="330" y="106" font-size="13" fill-opacity=".65">calls typed tools</text>
+        <text x="600" y="84" font-size="17" font-weight="600">Code guarantees</text><text x="600" y="106" font-size="13" fill-opacity=".65">checks, solves, cites</text>
+        <text x="880" y="84" font-size="17" font-weight="600">Human approves</text><text x="880" y="106" font-size="13" fill-opacity=".65">anything irreversible</text>
+        <text x="465" y="153" font-size="12.5" fill-opacity=".65">results and errors go back to the model</text>
+        <text x="610" y="186" font-size="12.5" fill-opacity=".7">every step traced · every change scored by evals in CI</text>
+      </g>
+    </svg>
+    <figcaption class="cap" id="pat-cap">The shape all three share. The model decides what to do; code decides what's true.</figcaption>
+  </figure>
+
+  <section class="rule" aria-labelledby="r1">
+    <div class="rule-head"><span class="num">01</span><div>
+      <h2 id="r1">The model plans. Code guarantees.</h2>
+      <p class="why">Language models are good at understanding what someone means and bad at arithmetic, inventories and rules. So the model never produces a value that has to be right.</p>
+    </div></div>
+    <div class="cases">
+      <div class="case j"><h3>Jhola</h3><p>The model writes what a request needs ("penne, 100 g a person"). An exact knapsack solver picks the products, packs and prices from the catalogue. Diets and allergies are hard filters, so a "no onions" rule can't come back on a later turn.</p><a href="https://jhola.ramiyer.tech/how-it-works">How it's built ↗</a></div>
+      <div class="case p"><h3>Plainsight</h3><p>The model writes SQL. Code parses it, refuses anything but a single SELECT, and runs it on a read-only database with no network, a time limit and a row cap.</p><a href="https://plainsight.ramiyer.tech">Try it ↗</a></div>
+      <div class="case q"><h3>QuoteRunner</h3><p>The model only maps a carrier form's field names, keeping a mapping when 2 of 3 samples agree. Code fills every value into the portal from the approved application.</p><a href="https://quoterunner.ramiyer.tech/how-it-works">How it's built ↗</a></div>
+    </div>
+  </section>
+
+  <section class="rule" aria-labelledby="r2">
+    <div class="rule-head"><span class="num">02</span><div>
+      <h2 id="r2">Every claim cites its source, and code checks the citation.</h2>
+      <p class="why">"Trust me" doesn't survive a demo with a skeptical user. Each agent shows where every number or value came from, and a checker independent of the model confirms it.</p>
+    </div></div>
+    <div class="cases">
+      <div class="case j"><h3>Jhola</h3><p>Every cart line says why it's there and how it was picked, with the options it beat on price per unit.</p></div>
+      <div class="case p"><h3>Plainsight</h3><p>Every number in an answer cites the query it came from. Code confirms the number is in that query's result before it's shown, and marks it "not checked" if it isn't.</p></div>
+      <div class="case q"><h3>QuoteRunner</h3><p>Every extracted value quotes its source span in the email, policy or loss run. Code confirms the quote exists and reads back to the value; failures go to the broker, not the carrier.</p></div>
+    </div>
+  </section>
+
+  <section class="rule" aria-labelledby="r3">
+    <div class="rule-head"><span class="num">03</span><div>
+      <h2 id="r3">Evals run in CI, and the misses are published.</h2>
+      <p class="why">An eval you can't fail isn't one. Each agent has a suite scored in code, gates changes in CI, and shows its failures next to its wins.</p>
+    </div></div>
+    <div class="cases">
+      <div class="case j"><h3>Jhola</h3><p>Scripted chats played against the real model and scored in code with no AI judge: diets held, budgets kept, edits that changed only what was asked, prompt injections obeyed.</p><a href="https://jhola.ramiyer.tech/results">Results ↗</a></div>
+      <div class="case p"><h3>Plainsight</h3><p>A practice and exam split fixed before any run, every scoring change logged with its reason, and the bars the model missed stated, not hidden.</p><a href="https://plainsight.ramiyer.tech/scorecard">Scorecard ↗</a></div>
+      <div class="case q"><h3>QuoteRunner</h3><p>Generated packets where the true answer for every field is known, portals that fail on purpose, two runs behind every headline number, failed runs kept in the history.</p><a href="https://quoterunner.ramiyer.tech/evals">Evals ↗</a></div>
+    </div>
+  </section>
+
+  <section class="rule" aria-labelledby="r4">
+    <div class="rule-head"><span class="num">04</span><div>
+      <h2 id="r4">Every run is traced, in public.</h2>
+      <p class="why">When something goes wrong in production, the trace is the bug report. Each agent records every model call, tool call, cost and latency, without storing what people typed.</p>
+    </div></div>
+    <div class="cases">
+      <div class="case j"><h3>Jhola</h3><p>A public history of real runs, judged the same way the eval judges a chat, with cost per order and p95 latency.</p><a href="https://jhola.ramiyer.tech/history">Every run ↗</a></div>
+      <div class="case p"><h3>Plainsight</h3><p>An ops page with tokens, cost, latency and how many claims were checked, for every answer on the example data.</p><a href="https://plainsight.ramiyer.tech/ops">Ops ↗</a></div>
+      <div class="case q"><h3>QuoteRunner</h3><p>Every request traced with its model calls and portal steps, plus an append-only audit trail for each submission.</p><a href="https://quoterunner.ramiyer.tech/ops">Ops ↗</a></div>
+    </div>
+  </section>
+
+  <section class="rule" aria-labelledby="r5">
+    <div class="rule-head"><span class="num">05</span><div>
+      <h2 id="r5">Nothing irreversible happens without a person.</h2>
+      <p class="why">An agent's permissions are a design decision, not a prompt. If a tool doesn't exist, no instruction can make the agent use it.</p>
+    </div></div>
+    <div class="cases">
+      <div class="case j"><h3>Jhola</h3><p>The agent has no tool to order or pay. Big changes to a cart wait for a yes, and catalogue text is fenced as data, so a listing with planted instructions is ignored.</p></div>
+      <div class="case p"><h3>Plainsight</h3><p>The data is opened read-only. Uploaded files are never changed: cleaning fixes are views the user approves one by one.</p></div>
+      <div class="case q"><h3>QuoteRunner</h3><p>Nothing reaches a carrier until the broker approves the application, and nothing reaches the client until the broker signs off the advice.</p></div>
+    </div>
+  </section>
+
+  <section class="rule" aria-labelledby="r6">
+    <div class="rule-head"><span class="num">06</span><div>
+      <h2 id="r6">The cheapest model that clears the bar wins.</h2>
+      <p class="why">The bar is set before the screen runs, models are tried cheapest first, and the choice is written down with its cost per correct answer.</p>
+    </div></div>
+    <div class="cases">
+      <div class="case j"><h3>Jhola</h3><p>Five models screened on cost against quality; code ends most turns itself, so a typical turn needs one or two model calls.</p></div>
+      <div class="case p"><h3>Plainsight</h3><p>A 60-question screen of five models for $0.41, with the pick rule fixed before any run.</p></div>
+      <div class="case q"><h3>QuoteRunner</h3><p>A model bake-off on the real extraction and mapping tasks, with per-submission and daily spend caps checked before every call.</p></div>
+    </div>
+  </section>
+
+  <div class="end">
+    <h2>Want this on a workflow of yours?</h2>
+    <a class="btn" href="mailto:f20221800@hyderabad.bits-pilani.ac.in?subject=Internship%20(Jan%E2%80%93Jun%202027)">Email me</a>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Ram Iyer · <a href="/">ramiyer.tech</a></div></footer>
+</body>
+</html>
