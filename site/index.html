@@ -165,6 +165,7 @@ section { padding: 88px 0 0; }
 .frame { position: relative; z-index: 1; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 70px -24px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); background: #fff; transform: rotate(-0.6deg); transition: transform .3s ease; }
 .project.flip .frame { transform: rotate(0.6deg); }
 .project:hover .frame { transform: rotate(0deg) translateY(-3px); }
+.frame video { width: 100%; height: auto; display: block; aspect-ratio: 1280 / 800; background: #fff; }
 .chrome { height: 30px; background: #f1f0ec; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid #e2e0da; }
 .chrome i { width: 9px; height: 9px; border-radius: 50%; background: #d6d3cb; display: block; }
 .chrome span { margin-left: 10px; font: 400 11.5px/1 var(--mono); color: #77746b; }
@@ -293,18 +294,18 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 
       <div class="proof" aria-label="Headline results">
         <a href="https://quoterunner.ramiyer.tech/evals">
-          <div class="n">1,285 / 1,285</div>
-          <p class="d">values sent to insurance-carrier portals were correct, with none invented.</p>
+          <div class="n">2,039 / 2,039</div>
+          <p class="d">values reached insurance-carrier portals exactly as the broker approved, with none invented.</p>
           <p class="s">QuoteRunner · <span>see the evals</span> ↗</p>
         </a>
         <a href="https://jhola.ramiyer.tech/results">
-          <div class="n">0</div>
-          <p class="d">carts that broke a shopper's diet, allergy or rules, across 105 scripted chats on the real model.</p>
+          <div class="n">95%</div>
+          <p class="d">of carts ready to order as built, across 123 scripted chats on the real model, scored in code.</p>
           <p class="s">Jhola · <span>see the results</span> ↗</p>
         </a>
         <a href="https://plainsight.ramiyer.tech/scorecard">
-          <div class="n">85% → 100%</div>
-          <p class="d">text-to-SQL accuracy after one page of written notes about the data.</p>
+          <div class="n">87%</div>
+          <p class="d">of 197 data questions answered right over 3 passes, each checked against a reference query. Misses published.</p>
           <p class="s">Plainsight · <span>see the scorecard</span> ↗</p>
         </a>
       </div>
@@ -324,7 +325,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <div class="shot">
           <div class="frame">
             <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>quoterunner.ramiyer.tech</span></div>
-            <img src="/img/quoterunner.jpg" width="1200" height="750" alt="QuoteRunner home page: 'What does your business do?' with a sample commercial insurance application filled in and stamped 'checked by code'" loading="lazy" decoding="async">
+            <video src="/img/quoterunner.webm" poster="/img/quoterunner.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-label="QuoteRunner replaying a real run for Golden Kitchen, a Thai restaurant: three documents arrive, the owner answers only the gaps, carrier portals are filled and a broker memo is signed off"></video>
           </div>
         </div>
         <div class="body">
@@ -336,14 +337,15 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
             <div><dt>What I built</dt><dd>Extraction cites a source span for every value and code checks it. The owner answers only the gaps, by chat. After the broker approves, a browser agent works every carrier portal in parallel while you watch, recovers from errors, and handles a portal it has never seen. An advisor layer flags coverage gaps and quotes that don't add up, and the broker signs off before the client proposal goes out.</dd></div>
           </dl>
           <ul class="metrics">
-            <li><b>1,285/1,285</b><span>values received by carriers were right; 0 invented, across 45 businesses</span></li>
-            <li><b>99.3%</b><span>field accuracy over 50 simulated customers, with 0 invented values</span></li>
-            <li><b>$0.0029</b><span>agent cost per conversation</span></li>
+            <li><b>2,039/2,039</b><span>values reached carrier portals as approved; 0 invented across 318 submissions</span></li>
+            <li><b>8/8</b><span>right outcomes on a carrier portal it had never seen, 0 invented values</span></li>
+            <li><b>27/27</b><span>flags a broker would expect, raised by the advice memo, 0 extra</span></li>
           </ul>
-          <p class="src">Intake run 4 (8 Nov 2026) and quotes run 3 (9 Nov 2026), gpt-5-nano</p>
-          <div class="stack" aria-label="Built with"><span>Python</span><span>FastAPI</span><span>Pydantic</span><span>OpenAI API</span><span>SQLite</span><span>nginx</span></div>
+          <p class="src">Quotes run 11 (13 Dec 2026), unseen-portal and advice evals (14 Dec 2026), gpt-6-luna</p>
+          <div class="stack" aria-label="Built with"><span>Python</span><span>FastAPI</span><span>Pydantic</span><span>Playwright</span><span>PostgreSQL</span><span>OpenAI API</span></div>
           <div class="links">
             <a class="btn sm" href="https://quoterunner.ramiyer.tech">Try it ↗</a>
+            <a class="btn sm ghost" href="https://quoterunner.ramiyer.tech/replay">Watch it work ↗</a>
             <a class="btn sm ghost" href="https://quoterunner.ramiyer.tech/evals">Eval results ↗</a>
             <a class="btn sm ghost" href="https://github.com/iyerbrah/QuoteRunner">Code ↗</a>
           </div>
@@ -354,7 +356,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <div class="shot">
           <div class="frame">
             <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>jhola.ramiyer.tech</span></div>
-            <img src="/img/jhola.jpg" width="1200" height="750" alt="Jhola home page: 'Say what you need. Jhola fills the cart.' with a sample cart for a vegetarian pasta night under ₹600" loading="lazy" decoding="async">
+            <video src="/img/jhola.webm" poster="/img/jhola.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-label="Jhola: 'Tell me the occasion. I'll pack the jhola.' with a movie night for 10 packed for ₹1,766 of ₹2,000, then a recorded run of a Hinglish shopping list turned into a cart"></video>
           </div>
         </div>
         <div class="body">
@@ -366,15 +368,16 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
             <div><dt>What I built</dt><dd>A streaming tool-calling loop with no framework. The model plans the occasion; an exact solver builds the cart from about 4,000 products, weighing delivery time against price across stores, with diets and allergies as hard filters. Two-way voice in English, Hindi and Hinglish, and a group cart: friends add their own wishes, and each person's diet is kept.</dd></div>
           </dl>
           <ul class="metrics">
-            <li><b>91/105</b><span>scripted chats pass on the real model, scored in code with no AI judge</span></li>
-            <li><b>0 · 0</b><span>rule breaks · prompt injections obeyed</span></li>
-            <li><b>100%</b><span>valid carts over 3,000 random solver sessions</span></li>
+            <li><b>107/123</b><span>scripted chats pass on the real model, scored in code with no AI judge</span></li>
+            <li><b>97% · 0</b><span>diets, allergies and rules held · prompt injections obeyed</span></li>
+            <li><b>4.0 s</b><span>median reply, most turns needing one or two model calls</span></li>
           </ul>
-          <p class="src">Eval run 14 Nov 2026, gpt-5.4-mini, $0.009 a turn</p>
+          <p class="src">Eval run 14 Dec 2026, gpt-6-luna, $0.0009 a turn</p>
           <div class="stack" aria-label="Built with"><span>TypeScript</span><span>Next.js</span><span>PostgreSQL</span><span>Redis</span><span>OpenRouter</span><span>GitHub Actions</span></div>
           <div class="links">
             <a class="btn sm" href="https://jhola.ramiyer.tech">Try it ↗</a>
             <a class="btn sm ghost" href="https://jhola.ramiyer.tech/results">Results ↗</a>
+            <a class="btn sm ghost" href="https://jhola.ramiyer.tech/how-it-works">How it's built ↗</a>
             <a class="btn sm ghost" href="https://jhola.ramiyer.tech/history">Every run ↗</a>
             <a class="btn sm ghost" href="https://github.com/iyerbrah/Jhola">Code ↗</a>
           </div>
@@ -385,7 +388,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <div class="shot">
           <div class="frame">
             <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>plainsight.ramiyer.tech</span></div>
-            <img src="/img/plainsight.jpg" width="1200" height="750" alt="Plainsight home page: 'What do you want to know?' with a sample question, the SQL written for it and the answer, 8.1% of delivered orders were late" loading="lazy" decoding="async">
+            <video src="/img/plainsight.webm" poster="/img/plainsight.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-label="Plainsight on the example marketplace data: first-look charts with every checked number highlighted, then a recorded run answering which weekday is busiest"></video>
           </div>
         </div>
         <div class="body">
@@ -397,15 +400,16 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
             <div><dt>What I built</dt><dd>A multi-step agent that looks at the data, runs checked read-only queries and sandboxed Python statistics, and fixes its own suspicious results. Code confirms every number before it's shown. Uploads in CSV, Excel, JSON or Parquet get plain-language cleaning, a first-look briefing, and an export as a runnable Jupyter notebook.</dd></div>
           </dl>
           <ul class="metrics">
-            <li><b>85%→100%</b><span>accuracy on 60 hand-checked questions once the notes are added</span></li>
-            <li><b>83%→98%</b><span>the same gain on a second model family (DeepSeek V4 Pro)</span></li>
-            <li><b>10/10</b><span>unanswerable questions refused</span></li>
+            <li><b>87%</b><span>right on 197 questions over 3 passes; 84% on the half never used for tuning</span></li>
+            <li><b>12/12 · 6/6</b><span>charts that fit the question · statistics checked against reference values</span></li>
+            <li><b>0</b><span>writes reached the database in every adversarial and injection run</span></li>
           </ul>
-          <p class="src">Benchmark ladder on gpt-5.4-mini and deepseek-v4-pro, one run per step</p>
-          <div class="stack" aria-label="Built with"><span>Python</span><span>FastAPI</span><span>DuckDB</span><span>sqlglot</span><span>OpenAI API</span></div>
+          <p class="src">Scorecard of 14 Dec 2026, deepseek-v4-flash, $0.00068 per right answer. Bars set before any run; 2 of 4 missed, and shown.</p>
+          <div class="stack" aria-label="Built with"><span>Python</span><span>FastAPI</span><span>DuckDB</span><span>sqlglot</span><span>SciPy</span><span>OpenRouter</span></div>
           <div class="links">
             <a class="btn sm" href="https://plainsight.ramiyer.tech">Try it ↗</a>
             <a class="btn sm ghost" href="https://plainsight.ramiyer.tech/scorecard">Scorecard ↗</a>
+            <a class="btn sm ghost" href="https://plainsight.ramiyer.tech/how">How it's built ↗</a>
             <a class="btn sm ghost" href="https://github.com/iyerbrah/Plainsight">Code ↗</a>
           </div>
         </div>
@@ -531,6 +535,16 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     var top = document.getElementById("top");
     var on = function () { top.classList.toggle("scrolled", window.scrollY > 8); };
     on(); window.addEventListener("scroll", on, { passive: true });
+  })();
+  // Demo loops play only while on screen, and not at all for people who asked for less motion.
+  (function () {
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.play().catch(function () {}); } else { e.target.pause(); }
+      });
+    }, { threshold: 0.35 });
+    document.querySelectorAll(".frame video").forEach(function (v) { io.observe(v); });
   })();
 </script>
 </body>
