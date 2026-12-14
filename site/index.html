@@ -263,6 +263,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     <nav class="nav" aria-label="Main">
       <a href="#work">Work</a>
       <a href="#production">In production</a>
+      <a href="/agents.html">How I build agents</a>
       <a href="#how">How I work</a>
       <a href="/resume.pdf">Resume</a>
       <a class="btn sm" href="mailto:f20221800@hyderabad.bits-pilani.ac.in?subject=Internship%20(Jan%E2%80%93Jun%202027)">Email me</a>
@@ -316,7 +317,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
           <p class="eyebrow">Selected work · all live</p>
           <h2 id="work-h">Three agents you can use right now.</h2>
         </div>
-        <p>Each one has a public page of eval results, failures included, so you can check every number below.</p>
+        <p>Each has a public page of eval results, failures included, so you can check every number below. They share no code but follow <a href="/agents.html">the same six rules</a>.</p>
       </div>
 
       <article class="project qr" aria-labelledby="qr-h">
@@ -327,12 +328,12 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
           </div>
         </div>
         <div class="body">
-          <p class="tag"><span class="sw" aria-hidden="true"></span><span class="eyebrow">Insurance · BFSI operations</span></p>
+          <p class="tag"><span class="sw" aria-hidden="true"></span><span class="eyebrow">Insurance · broker workflow</span></p>
           <h3 id="qr-h">QuoteRunner</h3>
-          <p class="one">An insurance-broker agent: one chat in, a checked commercial application out, sent to three carrier portals at once.</p>
+          <p class="one">A broker's agent: a client's email, prior policy and loss runs in; a cited application, live quotes from carrier portals and a signed-off advice memo out.</p>
           <dl>
-            <div><dt>The problem</dt><dd>Small-business insurance starts with long forms and back-and-forth. In a regulated flow, a single made-up answer can void a policy.</dd></div>
-            <div><dt>What I built</dt><dd>The agent asks only for what's missing, about 7 questions. Code decides every value: forced tool calls, Pydantic and explicit no-guess rules. A second agent reads each carrier's form and maps its fields, keeping a mapping only when 2 of 3 independent samples agree.</dd></div>
+            <div><dt>The problem</dt><dd>A commercial account manager retypes the same facts into every carrier portal, chases the client for gaps, and has to catch what each quote quietly leaves out. One invented value can void a policy.</dd></div>
+            <div><dt>What I built</dt><dd>Extraction cites a source span for every value and code checks it. The owner answers only the gaps, by chat. After the broker approves, a browser agent works every carrier portal in parallel while you watch, recovers from errors, and handles a portal it has never seen. An advisor layer flags coverage gaps and quotes that don't add up, and the broker signs off before the client proposal goes out.</dd></div>
           </dl>
           <ul class="metrics">
             <li><b>1,285/1,285</b><span>values received by carriers were right; 0 invented, across 45 businesses</span></li>
@@ -359,10 +360,10 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <div class="body">
           <p class="tag"><span class="sw" aria-hidden="true"></span><span class="eyebrow">Quick commerce · English &amp; Hinglish</span></p>
           <h3 id="jh-h">Jhola</h3>
-          <p class="one">A grocery shopping agent: say what you need the way you'd tell your shopkeeper, get a cart you could order as it is.</p>
+          <p class="one">A host's shopping agent: say "10 people tonight for a movie night, ₹2,000, jaldi" by voice, in Hinglish, and get a complete cart from the fastest store worth paying for.</p>
           <dl>
-            <div><dt>The problem</dt><dd>Shopping apps make you hunt item by item. "Pasta night for 4, vegetarian, around ₹600" or "doodh, dahi aur ande chahiye" should be enough.</dd></div>
-            <div><dt>What I built</dt><dd>A streaming tool-calling loop with 9 strict-schema tools and no framework. The model states intent; an exact knapsack solver builds the cart from 3,309 products: in stock, within budget, with diets and allergies as hard filters. Every line says why it's there, and every real run is traced in public.</dd></div>
+            <div><dt>The problem</dt><dd>Quick-commerce apps make you compare prices, brands and delivery times item by item. That decision fatigue makes people give up even when they opened the app meaning to buy.</dd></div>
+            <div><dt>What I built</dt><dd>A streaming tool-calling loop with no framework. The model plans the occasion; an exact solver builds the cart from about 4,000 products, weighing delivery time against price across stores, with diets and allergies as hard filters. Two-way voice in English, Hindi and Hinglish, and a group cart: friends add their own wishes, and each person's diet is kept.</dd></div>
           </dl>
           <ul class="metrics">
             <li><b>91/105</b><span>scripted chats pass on the real model, scored in code with no AI judge</span></li>
@@ -388,12 +389,12 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
           </div>
         </div>
         <div class="body">
-          <p class="tag"><span class="sw" aria-hidden="true"></span><span class="eyebrow">Analytics · Text-to-SQL</span></p>
+          <p class="tag"><span class="sw" aria-hidden="true"></span><span class="eyebrow">Analytics · data analyst agent</span></p>
           <h3 id="ps-h">Plainsight</h3>
-          <p class="one">Ask a business question about 100,000 real e-commerce orders; get the answer with the SQL behind it.</p>
+          <p class="one">A data analyst agent: drop in your own files, get them cleaned, a briefing with charts and answers to "why" questions, with every number traced to the query behind it.</p>
           <dl>
-            <div><dt>The problem</dt><dd>Business users wait on analysts for simple numbers, and text-to-SQL that is quietly wrong is worse than none.</dd></div>
-            <div><dt>What I built</dt><dd>The model writes SQL from a one-page semantic layer; code treats it as untrusted: a single SELECT only, a read-only database, a timeout and a row cap. It refuses questions the data can't answer instead of guessing. An ablation shows which part of the context does the work.</dd></div>
+            <div><dt>The problem</dt><dd>Business users wait on analysts for simple numbers, and an AI answer that is quietly wrong is worse than none.</dd></div>
+            <div><dt>What I built</dt><dd>A multi-step agent that looks at the data, runs checked read-only queries and sandboxed Python statistics, and fixes its own suspicious results. Code confirms every number before it's shown. Uploads in CSV, Excel, JSON or Parquet get plain-language cleaning, a first-look briefing, and an export as a runnable Jupyter notebook.</dd></div>
           </dl>
           <ul class="metrics">
             <li><b>85%→100%</b><span>accuracy on 60 hand-checked questions once the notes are added</span></li>

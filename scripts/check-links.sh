@@ -5,7 +5,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/../site"
 fail=0
-for url in $(grep -oE '(href|src)="[^"#]+"' index.html | sed -E 's/^(href|src)="//; s/"$//' | sort -u); do
+for url in $(cat index.html agents.html | grep -oE '(href|src)="[^"#]+"' | sed -E 's/^(href|src)="//; s/"$//' | sort -u); do
   case "$url" in
     mailto:*|https://fonts.googleapis.com|https://fonts.gstatic.com) continue ;;  # preconnect hints, not links
     http*)
